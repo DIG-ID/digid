@@ -71,7 +71,7 @@
         </mj-button>
         <mj-text>
           Kind regards<br />
-          The dig.id team
+          The <a href="https://dig.id/en/" style="color: #445659; text-decoration: none;">dig.id</a> team
         </mj-text>
       </mj-column>
     </mj-section>
@@ -105,7 +105,7 @@
         <mj-divider border-color="#445659" border-width="1px" padding="0 0 20px" />
         <mj-text font-size="11px" line-height="18px" color="#5B7376">
           This email was sent automatically because you submitted a project request on <a class="link-light" href="https://dig.id/en/">dig.id</a>.<br />
-          © dig.id GmbH
+          © <a href="https://dig.id/en/" style="color: #5B7376; text-decoration: none;">dig.id</a> GmbH
         </mj-text>
       </mj-column>
     </mj-section>

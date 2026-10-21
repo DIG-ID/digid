@@ -71,7 +71,7 @@
         </mj-button>
         <mj-text>
           Freundliche Grüsse<br />
-          Ihr dig.id Team
+          Ihr <a href="https://dig.id/" style="color: #445659; text-decoration: none;">dig.id</a> Team
         </mj-text>
       </mj-column>
     </mj-section>
@@ -105,7 +105,7 @@
         <mj-divider border-color="#445659" border-width="1px" padding="0 0 20px" />
         <mj-text font-size="11px" line-height="18px" color="#5B7376">
           Diese E-Mail wurde automatisch versendet, weil Sie auf <a class="link-light" href="https://dig.id/">dig.id</a> eine Projektanfrage gestellt haben.<br />
-          © dig.id GmbH
+          © <a href="https://dig.id/" style="color: #5B7376; text-decoration: none;">dig.id</a> GmbH
         </mj-text>
       </mj-column>
     </mj-section>
