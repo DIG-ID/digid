@@ -1,0 +1,114 @@
+<mjml>
+  <mj-head>
+    <mj-title>Thank you for your project request</mj-title>
+    <mj-preview>We have received your request and will get back to you shortly.</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="'Ridley Grotesk', Helvetica, Arial, sans-serif" />
+      <mj-text font-size="15px" line-height="26px" color="#445659" padding="0" />
+      <mj-section padding="0" />
+    </mj-attributes>
+    <mj-style inline="inline">
+      .link { color: #12232B; text-decoration: none; }
+      .link-light { color: #DEE3E4; text-decoration: none; }
+      .label { color: #00CCCC; }
+    </mj-style>
+  </mj-head>
+
+  <mj-body background-color="#F8F8F8" width="600px">
+
+    <!-- Header -->
+    <mj-section background-color="#12232B" padding="40px 40px 30px">
+      <mj-column>
+        <mj-image src="https://dig.id/wp-content/themes/digid/emails/images/dig-id-logo.png" alt="dig.id" width="56px" align="left" padding="0" href="https://dig.id/en/" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Title -->
+    <mj-section background-color="#00CCCC" padding="50px 40px">
+      <mj-column>
+        <mj-text font-size="30px" line-height="38px" color="#12232B">
+          Thank you for your project request.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Body -->
+    <mj-section background-color="#FFFFFF" padding="50px 40px 20px">
+      <mj-column>
+        <mj-text padding-bottom="20px">Hello</mj-text>
+        <mj-text padding-bottom="20px">
+          We have received your request and are delighted that you would like to work with us. Our team will take a close look at your project and get back to you shortly.
+        </mj-text>
+        <mj-text>
+          If you would like to add anything in the meantime, simply reply to this email.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Request summary -->
+    <mj-section background-color="#FFFFFF" padding="20px 40px">
+      <mj-column background-color="#F8F8F8" padding="30px">
+        <mj-text font-size="12px" line-height="16px" text-transform="uppercase" letter-spacing="0.8px" color="#00CCCC" padding-bottom="20px">
+          Your details
+        </mj-text>
+        <mj-text font-size="13px" line-height="20px" color="#12232B" padding-bottom="2px">Company</mj-text>
+        <mj-text font-size="14px" line-height="22px" padding-bottom="16px">[your-company]</mj-text>
+        <mj-text font-size="13px" line-height="20px" color="#12232B" padding-bottom="2px">Services</mj-text>
+        <mj-text font-size="14px" line-height="22px" padding-bottom="16px">[checkbox-484]</mj-text>
+        <mj-text font-size="13px" line-height="20px" color="#12232B" padding-bottom="2px">Additional information</mj-text>
+        <mj-text font-size="14px" line-height="22px">[more-info]</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- CTA + sign-off -->
+    <mj-section background-color="#FFFFFF" padding="30px 40px 50px">
+      <mj-column>
+        <mj-text padding-bottom="30px">
+          In the meantime, you can find some of our work on our website.
+        </mj-text>
+        <mj-button href="https://dig.id/en/work/" background-color="#EA526C" color="#F7F7F7" font-size="12px" letter-spacing="0.8px" text-transform="uppercase" border-radius="30px" inner-padding="16px 40px" align="left" padding="0 0 40px">
+          See our projects
+        </mj-button>
+        <mj-text>
+          Kind regards<br />
+          The dig.id team
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer -->
+    <mj-section background-color="#12232B" padding="40px 40px 10px">
+      <mj-column width="50%">
+        <mj-text font-size="12px" line-height="20px" color="#DEE3E4" padding-bottom="20px">
+          <span class="label">Switzerland</span><br />
+          Schneidergasse 27<br />
+          4051 Basel
+        </mj-text>
+      </mj-column>
+      <mj-column width="50%">
+        <mj-text font-size="12px" line-height="20px" color="#DEE3E4" padding-bottom="20px">
+          <span class="label">Portugal</span><br />
+          Rua Eng Ferreira Dias 161<br />
+          4100-247 Porto
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#12232B" padding="0 40px 40px">
+      <mj-column>
+        <mj-text font-size="12px" line-height="20px" color="#DEE3E4" padding-bottom="20px">
+          <a class="link-light" href="mailto:hello@dig.id">hello@dig.id</a> &nbsp;·&nbsp;
+          <a class="link-light" href="tel:+41613732020">+41 61 373 20 20</a><br />
+          <a class="link-light" href="https://linkedin.com/company/dig-id-agency">LinkedIn</a> &nbsp;·&nbsp;
+          <a class="link-light" href="https://www.instagram.com/_dig.id/">Instagram</a> &nbsp;·&nbsp;
+          <a class="link-light" href="https://www.facebook.com/dig.id.agency">Facebook</a>
+        </mj-text>
+        <mj-divider border-color="#445659" border-width="1px" padding="0 0 20px" />
+        <mj-text font-size="11px" line-height="18px" color="#5B7376">
+          This email was sent automatically because you submitted a project request on <a class="link-light" href="https://dig.id/en/">dig.id</a>.<br />
+          © dig.id GmbH
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+  </mj-body>
+</mjml>

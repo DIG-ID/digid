@@ -347,6 +347,62 @@ function digid_team_redirects() {
 add_action( 'template_redirect', 'digid_team_redirects', 1 );
 
 /**
+ * Contact Form 7: send full HTML documents (e.g. compiled MJML emails) untouched.
+ *
+ * In HTML mode CF7 wraps the body in its own <html>/<body> and runs autop on it,
+ * which breaks table-based email layouts. When the mail body already is a complete
+ * document (starts with <!doctype), skip both. Other CF7 mails are not affected.
+ *
+ * @param WPCF7_Mail $mail Mail object.
+ * @return bool
+ */
+function digid_cf7_is_full_html_mail( $mail ) {
+	return is_object( $mail ) && 0 === stripos( ltrim( (string) $mail->get( 'body' ) ), '<!doctype' );
+}
+
+/**
+ * Drop CF7's HTML header/footer wrapper for full HTML documents.
+ *
+ * @param string     $html Wrapper markup.
+ * @param WPCF7_Mail $mail Mail object.
+ * @return string
+ */
+function digid_cf7_full_html_wrapper( $html, $mail ) {
+	return digid_cf7_is_full_html_mail( $mail ) ? '' : $html;
+}
+add_filter( 'wpcf7_mail_html_header', 'digid_cf7_full_html_wrapper', 10, 2 );
+add_filter( 'wpcf7_mail_html_footer', 'digid_cf7_full_html_wrapper', 10, 2 );
+
+/**
+ * Skip CF7's autop (priority 10) for full HTML documents, then restore it for other mails.
+ *
+ * @param string     $body Mail body.
+ * @param WPCF7_Mail $mail Mail object.
+ * @return string
+ */
+function digid_cf7_full_html_skip_autop( $body, $mail = null ) {
+	if ( digid_cf7_is_full_html_mail( $mail ) ) :
+		remove_filter( 'wpcf7_mail_html_body', 'wpcf7_mail_html_body_autop', 10 );
+	endif;
+	return $body;
+}
+add_filter( 'wpcf7_mail_html_body', 'digid_cf7_full_html_skip_autop', 9, 2 );
+
+/**
+ * Restore CF7's autop after a full HTML document was processed.
+ *
+ * @param string $body Mail body.
+ * @return string
+ */
+function digid_cf7_restore_autop( $body ) {
+	if ( function_exists( 'wpcf7_mail_html_body_autop' ) && ! has_filter( 'wpcf7_mail_html_body', 'wpcf7_mail_html_body_autop' ) ) :
+		add_filter( 'wpcf7_mail_html_body', 'wpcf7_mail_html_body_autop', 10, 1 );
+	endif;
+	return $body;
+}
+add_filter( 'wpcf7_mail_html_body', 'digid_cf7_restore_autop', 11 );
+
+/**
  * Add custom html a tag to the yoast breadcrumbs single page link.
  */
 /*function digid_theme_custom_breadcrumb_link( $links ) {
