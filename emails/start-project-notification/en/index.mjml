@@ -1,0 +1,84 @@
+<mjml>
+  <mj-head>
+    <mj-title>Neue Projektanfrage</mj-title>
+    <mj-preview>Neue Projektanfrage von [your-company] ([your-name])</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="'Ridley Grotesk', Helvetica, Arial, sans-serif" />
+      <mj-text font-size="15px" line-height="24px" color="#445659" padding="0" />
+      <mj-section padding="0" />
+    </mj-attributes>
+    <mj-style inline="inline">
+      .link { color: #12232B; text-decoration: underline; }
+      .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; background-color: #12232B; color: #00CCCC; font-size: 11px; letter-spacing: 0.8px; }
+    </mj-style>
+  </mj-head>
+
+  <mj-body background-color="#F8F8F8" width="600px">
+
+    <!-- Header -->
+    <mj-section background-color="#12232B" padding="30px 40px">
+      <mj-group>
+        <mj-column width="50%" vertical-align="middle">
+          <mj-image src="https://dig.id/wp-content/themes/digid/emails/images/dig-id-logo.png" alt="dig.id" width="40px" align="left" padding="0" />
+        </mj-column>
+        <mj-column width="50%" vertical-align="middle">
+          <mj-text align="right" font-size="12px" line-height="16px" color="#DEE3E4">[_date] · [_time]</mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <!-- Title -->
+    <mj-section background-color="#00CCCC" padding="40px 40px 36px">
+      <mj-column>
+        <mj-text font-size="12px" line-height="16px" letter-spacing="0.8px" text-transform="uppercase" color="#12232B" padding-bottom="12px">
+          Neue Projektanfrage &nbsp;<span class="badge">EN</span>
+        </mj-text>
+        <mj-text font-size="28px" line-height="34px" color="#12232B">[your-company]</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Contact -->
+    <mj-section background-color="#FFFFFF" padding="40px 40px 10px">
+      <mj-column>
+        <mj-text font-size="12px" line-height="16px" letter-spacing="0.8px" text-transform="uppercase" color="#00CCCC" padding-bottom="20px">Kontakt</mj-text>
+        <mj-text font-size="13px" line-height="20px" color="#12232B" padding-bottom="2px">Name</mj-text>
+        <mj-text padding-bottom="16px">[your-name]</mj-text>
+        <mj-text font-size="13px" line-height="20px" color="#12232B" padding-bottom="2px">E-Mail</mj-text>
+        <mj-text padding-bottom="16px"><a class="link" href="mailto:[your-email]">[your-email]</a></mj-text>
+        <mj-text font-size="13px" line-height="20px" color="#12232B" padding-bottom="2px">Firma</mj-text>
+        <mj-text padding-bottom="16px">[your-company]</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Request -->
+    <mj-section background-color="#FFFFFF" padding="10px 40px 20px">
+      <mj-column background-color="#F8F8F8" padding="30px">
+        <mj-text font-size="12px" line-height="16px" letter-spacing="0.8px" text-transform="uppercase" color="#00CCCC" padding-bottom="20px">Anfrage</mj-text>
+        <mj-text font-size="13px" line-height="20px" color="#12232B" padding-bottom="2px">Dienstleistungen</mj-text>
+        <mj-text padding-bottom="16px">[checkbox-484]</mj-text>
+        <mj-text font-size="13px" line-height="20px" color="#12232B" padding-bottom="2px">Zusätzliche Informationen</mj-text>
+        <mj-text>[more-info]</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Reply -->
+    <mj-section background-color="#FFFFFF" padding="20px 40px 40px">
+      <mj-column>
+        <mj-button href="mailto:[your-email]?subject=Ihre%20Projektanfrage%20bei%20dig.id" background-color="#EA526C" color="#F7F7F7" font-size="12px" letter-spacing="0.8px" text-transform="uppercase" border-radius="30px" inner-padding="16px 40px" align="left" padding="0">
+          Antworten
+        </mj-button>
+      </mj-column>
+    </mj-section>
+
+    <!-- Meta -->
+    <mj-section background-color="#12232B" padding="30px 40px">
+      <mj-column>
+        <mj-text font-size="11px" line-height="18px" color="#5B7376">
+          Gesendet über das Formular «Projekt starten» (EN) auf <a href="[_url]" style="color: #DEE3E4; text-decoration: none;">[_url]</a><br />
+          Der Kunde hat automatisch eine Bestätigung erhalten. «Antworten» geht direkt an [your-email].
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+  </mj-body>
+</mjml>
