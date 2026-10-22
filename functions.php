@@ -374,6 +374,33 @@ function digid_cf7_full_html_wrapper( $html, $mail ) {
 add_filter( 'wpcf7_mail_html_header', 'digid_cf7_full_html_wrapper', 10, 2 );
 add_filter( 'wpcf7_mail_html_footer', 'digid_cf7_full_html_wrapper', 10, 2 );
 
+/**
+ * CF7 special mail-tag [_form_language]: language of the submitted form (e.g. "DE", "EN").
+ *
+ * Lets one email template serve both language versions of a form. Uses the form's WPML
+ * language, falling back to the CF7 form locale.
+ *
+ * @param string|null $output Tag output.
+ * @param string      $name   Tag name.
+ * @return string|null
+ */
+function digid_cf7_form_language_tag( $output, $name ) {
+	if ( '_form_language' !== $name ) :
+		return $output;
+	endif;
+
+	$contact_form = class_exists( 'WPCF7_ContactForm' ) ? WPCF7_ContactForm::get_current() : null;
+	if ( ! $contact_form ) :
+		return '';
+	endif;
+
+	$details = apply_filters( 'wpml_post_language_details', null, $contact_form->id() );
+	$code    = is_array( $details ) && ! empty( $details['language_code'] ) ? $details['language_code'] : substr( (string) $contact_form->locale(), 0, 2 );
+
+	return strtoupper( $code );
+}
+add_filter( 'wpcf7_special_mail_tags', 'digid_cf7_form_language_tag', 10, 2 );
+
 
 /**
  * Add custom html a tag to the yoast breadcrumbs single page link.
