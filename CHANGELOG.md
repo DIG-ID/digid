@@ -4,6 +4,11 @@ All notable changes to this theme are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] — 2026-12-03
+
+### Changed
+- Google reCAPTCHA (Contact Form 7) now loads only on pages with a contact form, instead of on every page.
+
 ## [1.2.0] — 2026-12-03
 
 ### Added
