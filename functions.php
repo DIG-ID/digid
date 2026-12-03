@@ -460,3 +460,6 @@ require get_template_directory() . '/inc/acf-fields.php';
 
 // Hold back YouTube embeds until marketing consent.
 require get_template_directory() . '/inc/consent-embeds.php';
+
+// Load reCAPTCHA only on pages with a CF7 form.
+require get_template_directory() . '/inc/cf7-recaptcha.php';
