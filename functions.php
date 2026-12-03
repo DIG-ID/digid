@@ -277,6 +277,76 @@ function parsber_theme_lower_yoast_metabox_priority( $priority ) {
 add_filter( 'wpseo_metabox_prio', 'parsber_theme_lower_yoast_metabox_priority' );
 
 /**
+ * 301 redirects for URLs whose slugs were renamed (SEO cleanup, October 2026).
+ *
+ * Runs on every request, not only on 404s: WPML can still resolve some old EN
+ * paths (e.g. analyse-beratung, which is also the DE slug) and serve them with a 200.
+ */
+function digid_legacy_slug_redirects() {
+	$redirects = array(
+		'/en/services/analyse-beratung'                                    => '/en/services/analysis-consulting/',
+		'/en/services/web-development/webseiten'                           => '/en/services/web-development/websites/',
+		'/en/work/webseite-fuer-hotel-alex'                                => '/en/work/website-hotel-alex/',
+		'/en/kickstart-gemeinsam-neue-wege-gehen'                          => '/en/kickstart-breaking-new-ground-together/',
+		'/en/online-zum-erfolg-wie-weboptimierungen-den-umsatz-steigern'   => '/en/online-success-how-web-optimisation-increases-revenue/',
+		'/en/webseite-die-basis-von-allem'                                 => '/en/website-the-foundation-of-everything/',
+		'/en/allgemeinen-geschaeftsbedingungen-agb'                        => '/en/general-terms-and-conditions/',
+		'/projekte/webseite-auto-fisher'                                   => '/projekte/webseite-auto-fischer/',
+	);
+
+	$path = untrailingslashit( wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+
+	if ( isset( $redirects[ $path ] ) ) :
+		// Raw home option: home_url() is filtered by WPML and could add a second language prefix.
+		wp_safe_redirect( untrailingslashit( get_option( 'home' ) ) . $redirects[ $path ], 301 );
+		exit;
+	endif;
+}
+add_action( 'template_redirect', 'digid_legacy_slug_redirects', 1 );
+
+/**
+ * Team members are only shown inside queries (About page), never as their own pages.
+ *
+ * Not publicly queryable: no single URLs, no archive, out of search and the Yoast sitemap.
+ * WP_Query with 'post_type' => 'team' keeps working and the posts stay editable in the admin.
+ *
+ * @param array  $args      Post type arguments.
+ * @param string $post_type Post type key.
+ * @return array
+ */
+function digid_team_post_type_args( $args, $post_type ) {
+	if ( 'team' === $post_type ) :
+		$args['publicly_queryable']  = false;
+		$args['has_archive']         = false;
+		$args['rewrite']             = false;
+		$args['exclude_from_search'] = true;
+	endif;
+
+	return $args;
+}
+add_filter( 'register_post_type_args', 'digid_team_post_type_args', 10, 2 );
+
+/**
+ * 301 old team member URLs (e.g. /team/thierry-geissmann/) to the About page.
+ */
+function digid_team_redirects() {
+	if ( ! is_404() ) :
+		return;
+	endif;
+
+	$path = wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+
+	if ( 0 === strpos( $path, '/en/team/' ) ) :
+		wp_safe_redirect( untrailingslashit( get_option( 'home' ) ) . '/en/about-us/', 301 );
+		exit;
+	elseif ( 0 === strpos( $path, '/team/' ) ) :
+		wp_safe_redirect( untrailingslashit( get_option( 'home' ) ) . '/ueber-uns/', 301 );
+		exit;
+	endif;
+}
+add_action( 'template_redirect', 'digid_team_redirects', 1 );
+
+/**
  * Add custom html a tag to the yoast breadcrumbs single page link.
  */
 /*function digid_theme_custom_breadcrumb_link( $links ) {
@@ -331,3 +401,6 @@ require get_template_directory() . '/inc/theme-admin-settings.php';
 
 // Local ACF field groups (SEO H1).
 require get_template_directory() . '/inc/acf-fields.php';
+
+// Hold back YouTube embeds until marketing consent.
+require get_template_directory() . '/inc/consent-embeds.php';
